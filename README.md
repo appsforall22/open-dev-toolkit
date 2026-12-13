@@ -81,6 +81,16 @@ Expected output:
 
 JSON Pointer uses forward slashes to separate object keys and array indexes.
 
+Within a key, encode `/` as `~1` and `~` as `~0`. Save `{"a/b": 7, "m~n": 8}` as `keys.json`.
+
+```sh
+python -m open_dev_toolkit json-get keys.json "/a~1b"
+# Expected output: 7
+
+python -m open_dev_toolkit json-get keys.json "/m~0n"
+# Expected output: 8
+```
+
 ## CSV to JSON example
 
 Save this sample as `records.csv`.

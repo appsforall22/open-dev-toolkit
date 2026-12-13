@@ -231,6 +231,16 @@ class CliTests(unittest.TestCase):
                 self.assertEqual(result.stdout, "")
                 self.assertIn("line 2", result.stderr)
 
+    def test_csv_wrong_field_count_after_multiline_record_reports_physical_line(self):
+        for row in ("3", "3,x,y"):
+            with self.subTest(row=row):
+                source = f'id,note\n1,"first\nsecond"\n{row}\n'
+                result = cli("csv-to-json", "-", input_text=source)
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("line 4", result.stderr)
+                self.assertIn("expected 2", result.stderr)
+
     def test_csv_reports_physical_line_for_unterminated_quotes(self):
         cases = (
             (b'id,"note\r\ncontinued', 2),

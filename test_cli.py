@@ -409,6 +409,16 @@ class CliTests(unittest.TestCase):
                     result = cli("json-get", path, pointer)
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertEqual(json.loads(result.stdout), expected)
+    def test_jsonl_to_json_non_object_values(self):
+        source = 'null\ntrue\n3\n"hello"\n[1,2]\n'
+        result = cli("jsonl-to-json", "-", input_text=source)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stderr, "")
+        self.assertEqual(
+            json.loads(result.stdout),
+            [None, True, 3, "hello", [1, 2]],
+        )
 
 
     def test_json_get_rejects_invalid_pointers(self):
